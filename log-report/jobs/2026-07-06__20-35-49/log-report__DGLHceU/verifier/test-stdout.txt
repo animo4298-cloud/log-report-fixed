@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_total_requests_value ___________________________
+
+    def test_total_requests_value():
+        """Criterion 2: total_requests is the number of non-empty lines in
+        /app/access.log (an integer)."""
+        report = _load_report()
+        assert isinstance(report["total_requests"], int), "total_requests must be an integer"
+>       assert report["total_requests"] == 6, (
+            f"total_requests should be 6, got {report['total_requests']}"
+        )
+E       AssertionError: total_requests should be 6, got 7
+E       assert 7 == 6
+
+/tests/test_outputs.py:29: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_is_json_object_with_exact_keys
+PASSED ../tests/test_outputs.py::test_unique_ips_value
+PASSED ../tests/test_outputs.py::test_top_path_value
+FAILED ../tests/test_outputs.py::test_total_requests_value - AssertionError: ...
+========================= 1 failed, 3 passed in 0.01s ==========================

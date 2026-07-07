@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "."
+    },
+    "trial_name": "log-report__ceqMFax",
+    "trials_dir": "jobs/2026-07-06__20-35-19",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "d62c53b0-2e9a-49eb-8431-82548e2acbcd"
+}
